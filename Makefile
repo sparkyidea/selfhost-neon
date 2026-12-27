@@ -75,6 +75,10 @@ vector:
 	  echo "==> building pgvector for $$ver"; \
 	  $(MAKE) MAKELEVEL=0 -C "$(CURDIR)/pgvector" USE_PGXS=1 PG_CONFIG=$$pg_config clean; \
 	  $(MAKE) MAKELEVEL=0 -C "$(CURDIR)/pgvector" USE_PGXS=1 PG_CONFIG=$$pg_config -j $(JOBS) install; \
+	  control="$$("$$pg_config" --sharedir)/extension/vector.control"; \
+	  if ! grep -Eq '^[[:space:]]*trusted[[:space:]]*=' "$$control"; then \
+	    echo 'trusted = true' >> "$$control"; \
+	  fi; \
 	done
 
 $(POSTGIS_ARCHIVE):

@@ -66,6 +66,10 @@ pub async fn run() -> Result<()> {
 }
 
 async fn run_with_lease(config: Config, lease_lost: CancellationToken) -> Result<()> {
+    // Held until neond exits.
+    let _reserved_ports =
+        crate::utils::ports::reserve_ports(config.port_range.0..=config.port_range.1);
+
     let shutdown_token = CancellationToken::new();
 
     let backup_service = Arc::new(

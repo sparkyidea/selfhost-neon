@@ -1,8 +1,6 @@
 use serde_json::json;
 
-use crate::common::{
-    api, checksum, connect, endpoint_port, exclusive, pg_tool_in_container, restore_in_container, seed, wait_for_export,
-};
+use crate::common::{api, checksum, connect, exclusive, restore_in_container, seed, wait_for_export};
 
 /// Creates a project on the given major version, exports and restores it, then checks the bundled extensions.
 async fn project_works_on(major: u32) {
@@ -54,18 +52,11 @@ async fn project_works_on(major: u32) {
     let target_client = connect(&target_endpoint).await;
     assert_eq!(checksum(&target_client).await, expected_payload, "restored payload must match");
 
-    // pgvector is not a trusted extension, so only the superuser can create it.
-    let superuser_url = format!("postgresql://cloud_admin@127.0.0.1:{}/postgres", endpoint_port(&source_endpoint));
-    let output = pg_tool_in_container(
-        &format!("v{major}"),
-        "psql",
-        &["-X", "-v", "ON_ERROR_STOP=1", "-d", &superuser_url, "-c", "CREATE EXTENSION vector"],
-        &[],
-    );
-    assert!(output.status.success(), "could not create pgvector:\n{}", String::from_utf8_lossy(&output.stderr));
+    // Use the same postgres credentials exposed to users, not cloud_admin.
     source_client
         .batch_execute(
-            "CREATE EXTENSION postgis;
+            "CREATE EXTENSION vector;
+             CREATE EXTENSION postgis;
              CREATE TABLE items (id int, embedding vector(3));
              INSERT INTO items SELECT n, ARRAY[n, n + 1, n + 2]::vector FROM generate_series(1, 1000) n;
              CREATE INDEX ON items USING hnsw (embedding vector_l2_ops);",
