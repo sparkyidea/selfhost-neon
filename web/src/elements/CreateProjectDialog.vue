@@ -17,7 +17,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-const PG_VERSIONS = ['V17', 'V16', 'V15', 'V14'] as const
+const PG_VERSIONS = ['V19', 'V18', 'V17', 'V16', 'V15', 'V14'] as const
 
 const props = defineProps<{
   open: boolean

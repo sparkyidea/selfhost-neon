@@ -16,6 +16,8 @@ OPENSSL_LDFLAGS := -L$(OPENSSL_PREFIX)/lib
 OPENSSL_CPPFLAGS := -I$(OPENSSL_PREFIX)/include
 endif
 
+NEON_PG_VERSIONS := v14 v15 v16 v17 v18 v19
+
 NEON_CONTRIB_DIRS := bloom btree_gin btree_gist citext cube dblink \
     dict_int dict_xsyn earthdistance file_fdw fuzzystrmatch hstore \
     intagg intarray isn lo ltree pg_freespacemap pg_logicalinspect \
@@ -32,7 +34,7 @@ vanillapg:
 
 neon-contrib:
 	@set -e; \
-	for ver in v14 v15 v16 v17; do \
+	for ver in $(NEON_PG_VERSIONS); do \
 	  for ext in $(NEON_CONTRIB_DIRS); do \
 	    dir="$(CURDIR)/neon/build/$$ver/contrib/$$ext"; \
 	    if [ -d "$$dir" ]; then \
@@ -44,7 +46,7 @@ neon-contrib:
 
 neon-contrib-extras:
 	@set -e; \
-	for ver in v14 v15 v16 v17; do \
+	for ver in $(NEON_PG_VERSIONS); do \
 	  build="$(CURDIR)/neon/build/$$ver"; \
 	  [ -d "$$build" ] || continue; \
 	  echo "==> reconfiguring $$ver with --with-libxml --with-uuid=e2fs"; \
@@ -67,7 +69,7 @@ vector:
 	  echo "pgvector submodule is missing; run 'git submodule update --init pgvector'" >&2; \
 	  exit 1; \
 	fi; \
-	for ver in v14 v15 v16 v17; do \
+	for ver in $(NEON_PG_VERSIONS); do \
 	  pg_config="$(CURDIR)/neon/pg_install/$$ver/bin/pg_config"; \
 	  [ -x "$$pg_config" ] || continue; \
 	  echo "==> building pgvector for $$ver"; \
@@ -90,7 +92,7 @@ $(POSTGIS_ARCHIVE):
 # modules too. Serialize its targets to avoid racing on shared SQL temp files.
 postgis: $(POSTGIS_ARCHIVE)
 	@set -e; \
-	for ver in v14 v15 v16 v17; do \
+	for ver in $(NEON_PG_VERSIONS); do \
 	  pg_config="$(CURDIR)/neon/pg_install/$$ver/bin/pg_config"; \
 	  [ -x "$$pg_config" ] || continue; \
 	  build="$(POSTGIS_BUILD_DIR)/$$ver"; \

@@ -7,6 +7,7 @@ use crate::auth::DaemonAuth;
 use crate::mgmt::compute::settings::{host_memory, MIN_SHARED_BUFFERS_MB};
 use crate::mgmt::dto::error::{AppError, Result};
 use crate::mgmt::model::project::PgVersion;
+use neon_postgres_versioninfo::PgMajorVersion;
 
 #[derive(Clone)]
 pub struct RemoteStorageConfig {
@@ -256,6 +257,17 @@ impl Config {
 
     pub fn pg_tool(&self, pg_version: &PgVersion, tool: &str) -> (PathBuf, PathBuf) {
         let version_directory = self.pg_install_directory.join(pg_version.to_string());
+        (version_directory.join("bin").join(tool), version_directory.join("lib"))
+    }
+
+    /// Like `pg_tool`, for the client tools of an import. Projects on v18 and v19 use the released tools of
+    /// their own version. Older ones use the vanilla build, which despite its directory name is a 19devel
+    /// snapshot, so they can read sources newer than the project.
+    pub fn import_tool(&self, pg_version: &PgVersion, tool: &str) -> (PathBuf, PathBuf) {
+        if pg_version.major() > PgMajorVersion::PG17 {
+            return self.pg_tool(pg_version, tool);
+        }
+        let version_directory = self.pg_install_directory.join("vanilla_v17");
         (version_directory.join("bin").join(tool), version_directory.join("lib"))
     }
 }

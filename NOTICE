@@ -1,0 +1,59 @@
+NeonD
+https://github.com/matisiekpl/neond
+
+NeonD is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is not affiliated with or endorsed by Neon, Databricks, or Zabaca.
+
+This product builds on and bundles the components below. The Docker image
+carries their license files in /usr/share/doc/neond.
+
+
+Peat (the neon/ submodule)
+--------------------------
+https://github.com/Zabaca/peat
+Licensed under the Apache License, Version 2.0.
+
+Peat is a fork of Neon. NeonD builds it with the changes in patches/neon/,
+which modify these files:
+
+  safekeeper/src/pull_timeline.rs
+  safekeeper/src/remove_wal.rs
+  safekeeper/src/timeline_manager.rs
+  pgxn/neon/walproposer_pg.c
+  pgxn/neon_test_utils/neontest.c
+
+patches/neon/README.md describes each change. Peat's NOTICE file covers Peat's
+own changes and third-party parts; it is neon/NOTICE in a checkout and
+/usr/share/doc/neond/peat/NOTICE in the Docker image.
+
+
+Neon (the upstream of Peat)
+---------------------------
+https://github.com/neondatabase/neon
+Licensed under the Apache License, Version 2.0. Its NOTICE file reads:
+
+  Neon
+  Copyright 2022 - 2024 Neon Inc.
+
+  The PostgreSQL submodules in vendor/ are licensed under the PostgreSQL license.
+  See vendor/postgres-vX/COPYRIGHT for details.
+
+
+PostgreSQL (the postgres/ submodule and neon/vendor/postgres-v*)
+----------------------------------------------------------------
+https://www.postgresql.org/
+Licensed under the PostgreSQL License. The trees in neon/vendor/ are Neon's
+(v14 to v17) and Peat's (v18 and v19) modified versions of PostgreSQL.
+
+
+pgvector (the pgvector/ submodule)
+----------------------------------
+https://github.com/pgvector/pgvector
+Licensed under the PostgreSQL License.
+
+
+PostGIS (downloaded by the Makefile at build time)
+--------------------------------------------------
+https://postgis.net/
+Licensed under the GNU General Public License, version 2 or later. PostGIS is
+an optional extension, loaded into PostgreSQL by CREATE EXTENSION.

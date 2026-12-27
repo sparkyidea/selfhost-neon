@@ -183,7 +183,8 @@ impl ImportService {
 
         let branch_repo = Arc::clone(&self.branch_repo);
         let logs_service = Arc::clone(&self.logs_service);
-        let pg_install_directory = self.config.pg_install_directory.clone();
+        let (pg_dump_binary, pg_lib) = self.config.import_tool(&project.pg_version, "pg_dump");
+        let (pg_restore_binary, _) = self.config.import_tool(&project.pg_version, "pg_restore");
         let source_connection_string = req.source_connection_string.clone();
         let target_port = endpoint.port;
         let target_password = branch.password.clone();
@@ -195,7 +196,9 @@ impl ImportService {
             match Self::run_import(
                 Arc::clone(&logs_service),
                 branch_id,
-                pg_install_directory,
+                pg_dump_binary,
+                pg_restore_binary,
+                pg_lib,
                 source_connection_string,
                 target_port,
                 target_password,
@@ -284,17 +287,15 @@ impl ImportService {
     async fn run_import(
         logs_service: Arc<LogsService>,
         branch_id: Uuid,
-        pg_install_directory: PathBuf,
+        pg_dump_binary: PathBuf,
+        pg_restore_binary: PathBuf,
+        pg_lib: PathBuf,
         source_connection_string: String,
         target_port: u16,
         target_password: String,
         shutdown_token: CancellationToken,
         tracker: TaskTracker,
     ) -> Result<()> {
-        let pg_dump_binary = pg_install_directory.join("vanilla_v17/bin/pg_dump");
-        let pg_restore_binary = pg_install_directory.join("vanilla_v17/bin/pg_restore");
-        let pg_lib = pg_install_directory.join("vanilla_v17/lib");
-
         let target_url = format!(
             "postgresql://postgres:{}@127.0.0.1:{}/postgres?sslmode=require",
             target_password, target_port,

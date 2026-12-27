@@ -8,7 +8,7 @@
 </div>
 
 <h3>DX-focused control plane for PostgreSQL</h3>
-  <p>NeonD is an open-source Neon-based control plane daemon for PostgreSQL. It offers S3-based layer durability, instant branching, precise Point-in-time recovery in seconds. Runs as a single Docker container, handles multi-tenant PostgreSQL instances seamlessly.</p>
+  <p>NeonD is an open-source control plane daemon for PostgreSQL, built on Peat, a maintained fork of Neon. It offers S3-based layer durability, instant branching, precise Point-in-time recovery in seconds. Runs as a single Docker container, handles multi-tenant PostgreSQL instances seamlessly.</p>
 
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Apache 2.0 License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -30,7 +30,7 @@
 
 ## ✨ Features
 
-- **Launch PostgreSQL instances** - versions v14, v15, v16, v17 supported
+- **Launch PostgreSQL instances** - versions v14, v15, v16, v17, v18, v19 supported
 - **Branching** - branch your **production** timeline to multiple **development** or **preview** branches
 - **S3 Checkpoints** - your data are durably stored on Amazon S3 - checkpoint interval fully configurable
 - **Easy migration** - moving NeonD between servers is super easy. Shutdown the server and copy a single directory.
@@ -152,9 +152,16 @@ Full user guide lives in [`docs/`](./docs/README.md):
 
 This project has been founded by [Mateusz Woźniak](http://github.com/matisiekpl/), because he found particurly hard to
 quickly spinup PostgreSQL instances on small VPS Servers. Project heavily depends
-on [neondatabase/neon](https://github.com/neondatabase/neon) project - neond is the control plane layer for it. Big
-kudos for entire Neon team!
+on [Zabaca/peat](https://github.com/Zabaca/peat), a maintained fork
+of [neondatabase/neon](https://github.com/neondatabase/neon) - neond is the control plane layer for it. Big
+kudos for entire Neon team and Peat maintainers!
 
 ## 📝 License
 
-This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details
+This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.
+
+The storage engine is Peat, a fork of Neon; both are licensed under the Apache 2.0 License. PostgreSQL and the bundled
+extensions have their own licenses. [NOTICE](NOTICE) lists the components, their licenses, and what NeonD changes in them.
+The Docker image carries the license files in `/usr/share/doc/neond`.
+
+NeonD is not affiliated with or endorsed by Neon, Databricks, or Zabaca.

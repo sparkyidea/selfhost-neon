@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use chrono::{DateTime, Utc};
 use hmac::{Hmac, Mac};
 use jsonwebtoken::{DecodingKey, EncodingKey, Header, Validation, decode, encode};
+use neon_postgres_versioninfo::PgMajorVersion;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
@@ -50,6 +51,8 @@ const ALL_PG_VERSIONS: &[PgVersion] = &[
     PgVersion::V15,
     PgVersion::V16,
     PgVersion::V17,
+    PgVersion::V18,
+    PgVersion::V19,
 ];
 
 const TABLE_SIZES_SQL: &str = "
@@ -837,7 +840,7 @@ impl ExportRun {
                 command.arg(format!("--extension={}", quote_pattern(extension)));
             }
         } else if plan.has_neon_extension {
-            if matches!(self.pg_version, PgVersion::V17) {
+            if self.pg_version.major() >= PgMajorVersion::PG17 {
                 command.arg("--exclude-extension=neon");
             } else {
                 self.log(

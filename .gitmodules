@@ -1,6 +1,6 @@
 [submodule "neon"]
 	path = neon
-	url = https://github.com/neondatabase/neon.git
+	url = https://github.com/Zabaca/peat.git
 [submodule "postgres"]
 	path = postgres
 	url = https://github.com/postgres/postgres.git
