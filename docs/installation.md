@@ -158,6 +158,12 @@ docker compose up -d
 
 Schema migrations apply automatically on boot.
 
+The storage engine is [Peat](https://github.com/Zabaca/peat), a fork of
+Neon; earlier neond releases used Neon itself. Take a backup of the data
+directory before the update that switches engines: going back to an older
+neond release afterwards is not tested, and an older release cannot open
+projects created on PostgreSQL 18 or 19.
+
 ## Warnings
 
 - `SERVER_SECRET` is **permanent**. The first value used is baked into the

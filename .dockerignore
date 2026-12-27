@@ -7,6 +7,8 @@ landing/
 
 # Neon subdir - exclude everything except what's needed
 neon/*
+!neon/LICENSE
+!neon/NOTICE
 !neon/Cargo.lock
 !neon/Cargo.toml
 !neon/Makefile

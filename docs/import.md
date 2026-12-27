@@ -59,6 +59,11 @@ boot — they are not picked up where they left off.
   that isn't installed in neond, the restore fails partway. Check the
   [README](https://github.com/matisiekpl/neond) for the bundled extension
   list (pgvector and Postgres contrib extensions are included).
+- **Source is newer than the project.** Import into a project with the same
+  PostgreSQL major version as the source, or a newer one. A dump of a newer
+  source can use features the project does not have, and projects on v18
+  refuse a PostgreSQL 19 source because `pg_dump` does not read servers newer
+  than itself.
 - **Schema conflicts.** If you somehow created objects in the target branch
   before the import finished, restore fails. Don't touch a branch that is in
   `importing` state.

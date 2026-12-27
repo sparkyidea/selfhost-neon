@@ -16,6 +16,10 @@ pub enum PgVersion {
     V16,
     #[db_rename = "v17"]
     V17,
+    #[db_rename = "v18"]
+    V18,
+    #[db_rename = "v19"]
+    V19,
 }
 
 impl fmt::Display for PgVersion {
@@ -25,6 +29,8 @@ impl fmt::Display for PgVersion {
             PgVersion::V15 => "v15",
             PgVersion::V16 => "v16",
             PgVersion::V17 => "v17",
+            PgVersion::V18 => "v18",
+            PgVersion::V19 => "v19",
         };
         write!(f, "{}", s)
     }
@@ -37,6 +43,8 @@ impl PgVersion {
             PgVersion::V15 => PgMajorVersion::PG15,
             PgVersion::V16 => PgMajorVersion::PG16,
             PgVersion::V17 => PgMajorVersion::PG17,
+            PgVersion::V18 => PgMajorVersion::PG18,
+            PgVersion::V19 => PgMajorVersion::PG19,
         }
     }
 }

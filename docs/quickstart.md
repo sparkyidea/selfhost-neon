@@ -22,7 +22,8 @@ version.
 
 1. Click **New project**.
 2. Give it a name (e.g. `acme-app`).
-3. Pick a Postgres version. v14, v15, v16, and v17 are supported.
+3. Pick a Postgres version. v14 through v19 are supported; v17 is
+   preselected.
 4. Submit.
 
 neond creates the project and a default `production` branch. Nothing is

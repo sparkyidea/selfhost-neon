@@ -70,6 +70,18 @@ RUN if [ "$BUILD_TYPE" = "release" ]; then \
         CARGO_BUILD_JOBS=$JOBS BUILD_TYPE=$BUILD_TYPE cargo build --jobs $JOBS; \
     fi
 
+# Licences and notices of the bundled components, shipped in the image.
+RUN set -e; \
+    mkdir -p /licenses/peat /licenses/pgvector /licenses/postgis /licenses/postgres; \
+    cp LICENSE NOTICE /licenses/; \
+    cp neon/LICENSE neon/NOTICE /licenses/peat/; \
+    cp pgvector/LICENSE /licenses/pgvector/; \
+    cp build/postgis/*/v17/COPYING build/postgis/*/v17/LICENSE.TXT /licenses/postgis/; \
+    cp postgres/COPYRIGHT /licenses/postgres/COPYRIGHT.vanilla; \
+    for dir in neon/vendor/postgres-v*; do \
+        cp "$dir/COPYRIGHT" "/licenses/postgres/COPYRIGHT.${dir##*-}"; \
+    done
+
 FROM debian:bookworm-slim
 ARG BUILD_TYPE
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl pgbouncer libssl3 libpq5 libreadline8 libseccomp2 libcurl4 libicu72 zlib1g liblz4-1 libzstd1 libxml2 libkrb5-3 libuuid1 \
@@ -83,6 +95,7 @@ COPY --from=server /neond/neon/target/${BUILD_TYPE}/compute_ctl /usr/local/share
 COPY --from=server /neond/neon/target/${BUILD_TYPE}/storage_broker /usr/local/share/neon/bin/storage_broker
 COPY --from=server /neond/neon/target/${BUILD_TYPE}/storage_controller /usr/local/share/neon/bin/storage_controller
 COPY --from=server /neond/neon/pg_install /usr/local/share/neon/pg_install
+COPY --from=server /licenses /usr/share/doc/neond
 ENV NEON_BINARIES_DIR=/usr/local/share/neon/bin
 ENV PG_INSTALL_DIR=/usr/local/share/neon/pg_install
 RUN mkdir -p /neond && chown -R neond:neond /neond /usr/local/share/neon

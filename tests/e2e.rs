@@ -9,6 +9,8 @@ mod branch_export;
 mod branch_recovery;
 #[path = "e2e/mgmt_api.rs"]
 mod mgmt_api;
+#[path = "e2e/pg_versions.rs"]
+mod pg_versions;
 #[path = "e2e/postgis.rs"]
 mod postgis;
 #[path = "e2e/wal_retention.rs"]

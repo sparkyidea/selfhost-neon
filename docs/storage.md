@@ -101,11 +101,12 @@ Expect:
 - extra free disk space for the rewritten layers. In S3 mode, layers that
   are not on the local disk are downloaded first.
 
-neond ships patches for the pageserver (`patches/neon/`) that fix
-gc-compaction silently skipping parts of the history: upstream it abandons
-work preempted by L0 compaction while still marking the history as compacted,
-and it gives up on keys with a long history (frequently updated pages), which
-makes disk usage grow over time on busy projects.
+The pageserver comes from [Peat](https://github.com/Zabaca/peat), which
+includes neond's fixes for gc-compaction silently skipping parts of the
+history: in Neon it abandons work preempted by L0 compaction while still
+marking the history as compacted, and it gives up on keys with a long history
+(frequently updated pages), which makes disk usage grow over time on busy
+projects.
 
 ## WAL retention
 
@@ -116,7 +117,7 @@ directory otherwise). On a healthy install the safekeeper therefore holds
 only the WAL since the pageserver's last checkpoint per branch — a few
 minutes, or up to a few hundred megabytes on busy branches.
 
-The safekeeper never uploads WAL to S3 itself. Upstream neon only deletes WAL
+The safekeeper never uploads WAL to S3 itself. Upstream (Neon and Peat) only deletes WAL
 after uploading it, so without a patch WAL would never be deleted at all;
 neond ships a safekeeper patch (`patches/neon/`) that deletes it once the
 pageserver no longer needs it.
